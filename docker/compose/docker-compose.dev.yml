@@ -3,7 +3,7 @@ services:
     build:
       context: ../..
       dockerfile: docker/app/Dockerfile
-    container_name: fastapi_app_dev
+    container_name: backend
     env_file:
       - ../../.env.dev
     command: ["bash", "scripts/start-dev.sh"]
@@ -16,11 +16,9 @@ services:
 
   postgres:
     image: postgres:16
-    container_name: postgres_dev
-    environment:
-      POSTGRES_DB: app_db
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+    container_name: database
+    env_file:
+      - ../../.env.dev
     ports:
       - "5432:5432"
     volumes:
